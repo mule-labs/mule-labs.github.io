@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agentforce + Retail Accelerator 2.0 Workshop - MuleLabs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Google Codelabs Stylesheet -->
+    <style>
+        :root {
+            --mule-blue: #00A1DF;
+            --mule-dark: #032D60;
+            --mule-sky: #6AC1EE;
+            --primary-color: var(--mule-blue);
+            --primary-color-dark: var(--mule-dark);
+            --accent-color: var(--mule-sky);
+            --background-color: #f8f9fa;
+            --surface-color: #ffffff;
+            --on-surface-color: #1f2937;
+            --border-color: #e5e7eb;
+            --step-number-color: var(--mule-blue);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--on-surface-color);
+            background-color: var(--background-color);
+        }
+
+        /* Header */
+        .workshop-header {
+            background: linear-gradient(135deg, var(--primary-color-dark), var(--primary-color));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .workshop-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .workshop-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .workshop-meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Navigation */
+        .workshop-nav {
+            background: var(--surface-color);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-steps {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-step {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            background: #f3f4f6;
+            color: #6b7280;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .nav-step:hover {
+            background: #e5e7eb;
+        }
+
+        .nav-step.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .nav-step.completed {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .nav-progress {
+            font-size: 0.9rem;
+            color: #6b7280;
+        }
+
+        /* Main Content */
+        .workshop-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .step-section {
+            background: var(--surface-color);
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            display: none;
+        }
+
+        .step-section.active {
+            display: block;
+        }
+
+        .step-header {
+            background: linear-gradient(90deg, var(--primary-color), var(--primary-color-dark));
+            color: white;
+            padding: 2rem;
+        }
+
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .step-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .step-description {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .step-content {
+            padding: 2rem;
+        }
+
+        .step-content h3 {
+            color: var(--primary-color-dark);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .step-content h3:first-child {
+            margin-top: 0;
+        }
+
+        .step-content p {
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .step-content ul, .step-content ol {
+            margin: 1rem 0 1rem 2rem;
+        }
+
+        .step-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Code Blocks */
+        .code-container {
+            background: #1e293b;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            overflow: hidden;
+        }
+
+        .code-header {
+            background: #334155;
+            padding: 0.75rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .code-language {
+            color: var(--accent-color);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .copy-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: var(--primary-color-dark);
+        }
+
+        .copy-btn.copied {
+            background: #10b981;
+        }
+
+        .code-content {
+            padding: 1.5rem;
+            color: #e2e8f0;
+            font-family: 'Fira Code', 'Monaco', 'Cascadia Code', monospace;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            overflow-x: auto;
+        }
+
+        /* Info Boxes */
+        .info-box {
+            border-left: 4px solid;
+            border-radius: 4px;
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            background: #f8fafc;
+        }
+
+        .info-box.note {
+            border-color: var(--primary-color);
+            background: #eff6ff;
+        }
+
+        .info-box.tip {
+            border-color: #10b981;
+            background: #ecfdf5;
+        }
+
+        .info-box.warning {
+            border-color: #f59e0b;
+            background: #fffbeb;
+        }
+
+        .info-box-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Navigation Buttons */
+        .step-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .nav-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .nav-btn:hover {
+            background: var(--primary-color-dark);
+            transform: translateY(-1px);
+        }
+
+        .nav-btn:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .nav-btn.secondary {
+            background: transparent;
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+        }
+
+        .nav-btn.secondary:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .workshop-title {
+                font-size: 2rem;
+            }
+
+            .workshop-meta {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-steps {
+                flex-wrap: wrap;
+            }
+
+            .workshop-container {
+                padding: 1rem;
+            }
+
+            .step-header, .step-content {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Completion Certificate */
+        .completion-section {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-color-dark));
+            color: white;
+            border-radius: 12px;
+        }
+
+        .completion-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .completion-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .completion-text {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .download-certificate {
+            background: white;
+            color: var(--primary-color);
+            padding: 0.75rem 2rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: all 0.2s;
+        }
+
+        .download-certificate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <!-- Workshop Header -->
+    <header class="workshop-header">
+        <div class="workshop-title">Agentforce + Retail Accelerator 2.0</div>
+        <div class="workshop-subtitle">
+            Learn how to connect Salesforce AI Agents to legacy SAP inventory via MuleSoft in real-time
+        </div>
+        <div class="workshop-meta">
+            <div class="meta-item">
+                <span>⏱</span>
+                <span>45 Minutes</span>
+            </div>
+            <div class="meta-item">
+                <span>🎯</span>
+                <span>Advanced</span>
+            </div>
+            <div class="meta-item">
+                <span>🏷</span>
+                <span>AI, Agents, Salesforce, SAP</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="workshop-nav">
+        <div class="nav-container">
+            <div class="nav-steps">
+                <a class="nav-step active" data-step="0" onclick="goToStep(0)">Overview</a>
+                <a class="nav-step" data-step="1" onclick="goToStep(1)">Setup</a>
+                <a class="nav-step" data-step="2" onclick="goToStep(2)">Integration</a>
+                <a class="nav-step" data-step="3" onclick="goToStep(3)">SAP Connection</a>
+                <a class="nav-step" data-step="4" onclick="goToStep(4)">Testing</a>
+                <a class="nav-step" data-step="5" onclick="goToStep(5)">Completion</a>
+            </div>
+            <div class="nav-progress">
+                <span id="currentStep">1</span> / <span id="totalSteps">6</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="workshop-container">
+        <!-- Step 0: Overview -->
+        <section class="step-section active" data-step="0">
+            <div class="step-header">
+                <div class="step-number">📋</div>
+                <div class="step-title">Workshop Overview</div>
+                <div class="step-description">Get familiar with what you'll learn in this comprehensive workshop</div>
+            </div>
+            <div class="step-content">
+                <h3>What you'll learn</h3>
+                <ul>
+                    <li>Connect Agentforce to MuleSoft flows for real-time AI responses</li>
+                    <li>Integrate SAP systems with real-time data synchronization</li>
+                    <li>Implement AI-driven inventory management workflows</li>
+                    <li>Build secure API connections between Salesforce and legacy systems</li>
+                </ul>
+
+                <h3>Prerequisites</h3>
+                <ul>
+                    <li>Basic MuleSoft knowledge and Anypoint Studio/ACB familiarity</li>
+                    <li>Salesforce fundamentals and AI concepts</li>
+                    <li>API integration concepts and REST services</li>
+                    <li>Access to Anypoint Platform and Salesforce org</li>
+                </ul>
+
+                <div class="info-box note">
+                    <div class="info-box-title">💡 Before you begin</div>
+                    <p>Ensure you have access to both Anypoint Platform and a Salesforce org with Agentforce capabilities. This workshop involves real system integrations and will take approximately 45 minutes to complete.</p>
+                </div>
+            </div>
+            <div class="step-navigation">
+                <div></div>
+                <button class="nav-btn" onclick="nextStep()">
+                    Start Workshop <span>→</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Step 1: Environment Setup -->
+        <section class="step-section" data-step="1">
+            <div class="step-header">
+                <div class="step-number">1</div>
+                <div class="step-title">Environment Setup</div>
+                <div class="step-description">Setting up your development environment for Agentforce and MuleSoft integration</div>
+            </div>
+            <div class="step-content">
+                <p>In this step, we'll prepare the development environment for integrating Salesforce Agentforce with MuleSoft.</p>
+                
+                <h3>Anypoint Platform Configuration</h3>
+                <ol>
+                    <li>Log in to your Anypoint Platform account</li>
+                    <li>Create a new Mule application project</li>
+                    <li>Configure the Salesforce connector with OAuth credentials</li>
+                </ol>
+
+                <h3>Salesforce Connector Setup</h3>
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-language">XML - Mule Configuration</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+                    <div class="code-content">
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;mule xmlns="http://www.mulesoft.org/schema/mule/core"
+      xmlns:salesforce="http://www.mulesoft.org/schema/mule/salesforce"
+      xmlns:http="http://www.mulesoft.org/schema/mule/http"&gt;
+    
+    &lt;salesforce:sfdc-config name="Salesforce_Config"&gt;
+        &lt;salesforce:oauth-connection 
+            consumerKey="${salesforce.consumerKey}"
+            consumerSecret="${salesforce.consumerSecret}" /&gt;
+    &lt;/salesforce:sfdc-config&gt;
+
+&lt;/mule&gt;
+                    </div>
+                </div>
+
+                <div class="info-box tip">
+                    <div class="info-box-title">🚀 Pro Tip</div>
+                    <p>Always use property placeholders for sensitive configuration values like API keys and secrets. Store them in secure properties or environment variables.</p>
+                </div>
+
+                <h3>Verification Steps</h3>
+                <ul>
+                    <li>Test the Salesforce connection by running a simple query</li>
+                    <li>Verify that your Anypoint Studio/ACB has the latest connectors</li>
+                    <li>Ensure your Salesforce org has Agentforce capabilities enabled</li>
+                </ul>
+            </div>
+            <div class="step-navigation">
+                <button class="nav-btn secondary" onclick="prevStep()">
+                    <span>←</span> Previous
+                </button>
+                <button class="nav-btn" onclick="nextStep()">
+                    Next Step <span>→</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Step 2: Agentforce Integration -->
+        <section class="step-section" data-step="2">
+            <div class="step-header">
+                <div class="step-number">2</div>
+                <div class="step-title">Configure Agentforce Integration</div>
+                <div class="step-description">Set up HTTP endpoints and configure Agentforce to interact with MuleSoft flows</div>
+            </div>
+            <div class="step-content">
+                <p>Now we'll create HTTP listeners and configure Agentforce agents to call our MuleSoft endpoints for real-time data.</p>
+                
+                <h3>HTTP Listener Configuration</h3>
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-language">XML - HTTP Flow Configuration</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+                    <div class="code-content">
+&lt;http:listener-config name="HTTP_Listener_config"&gt;
+    &lt;http:listener-connection host="0.0.0.0" port="8081" /&gt;
+&lt;/http:listener-config&gt;
+
+&lt;flow name="agentforce-inventory-flow"&gt;
+    &lt;http:listener config-ref="HTTP_Listener_config" path="/inventory"/&gt;
+    &lt;logger level="INFO" message="Received request from Agentforce: #[payload]"/&gt;
+    
+    &lt;!-- Transform request for SAP --&gt;
+    &lt;ee:transform&gt;
+        &lt;ee:message&gt;
+            &lt;ee:set-payload&gt;&lt;![CDATA[%dw 2.0
+output application/json
+---
+{
+    productId: payload.productId,
+    quantity: payload.requestedQuantity,
+    timestamp: now(),
+    source: "agentforce"
+}]]&gt;&lt;/ee:set-payload&gt;
+        &lt;/ee:message&gt;
+    &lt;/ee:transform&gt;
+&lt;/flow&gt;
+                    </div>
+                </div>
+
+                <h3>Agentforce Agent Configuration</h3>
+                <p>In your Salesforce org, configure the Agentforce agent with these settings:</p>
+                <ul>
+                    <li><strong>Endpoint URL:</strong> <code>https://your-mule-app.cloudhub.io/inventory</code></li>
+                    <li><strong>Method:</strong> POST</li>
+                    <li><strong>Authentication:</strong> OAuth 2.0 or API Key</li>
+                    <li><strong>Content Type:</strong> application/json</li>
+                </ul>
+
+                <div class="info-box note">
+                    <div class="info-box-title">📝 Important</div>
+                    <p>Make sure to deploy your Mule application to CloudHub before configuring the Agentforce endpoint. The URL will be available after deployment.</p>
+                </div>
+            </div>
+            <div class="step-navigation">
+                <button class="nav-btn secondary" onclick="prevStep()">
+                    <span>←</span> Previous
+                </button>
+                <button class="nav-btn" onclick="nextStep()">
+                    Next Step <span>→</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Step 3: SAP Integration -->
+        <section class="step-section" data-step="3">
+            <div class="step-header">
+                <div class="step-number">3</div>
+                <div class="step-title">SAP System Integration</div>
+                <div class="step-description">Connect to SAP systems for real-time inventory data retrieval and updates</div>
+            </div>
+            <div class="step-content">
+                <p>Integrate with SAP systems to fetch real-time inventory data that Agentforce can use for intelligent responses.</p>
+                
+                <h3>SAP Connector Setup</h3>
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-language">XML - SAP Integration Flow</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+                    <div class="code-content">
+&lt;sap:outbound-endpoint 
+    connector-ref="SapConnector" 
+    type="function" 
+    functionName="BAPI_MATERIAL_STOCK_REQ_LIST"&gt;
+    
+    &lt;sap:definition&gt;
+        &lt;sap:row id="0"&gt;
+            &lt;sap:field name="MATERIAL"&gt;#[payload.productId]&lt;/sap:field&gt;
+            &lt;sap:field name="PLANT"&gt;1000&lt;/sap:field&gt;
+            &lt;sap:field name="STORAGE_LOCATION"&gt;&lt;/sap:field&gt;
+        &lt;/sap:row&gt;
+    &lt;/sap:definition&gt;
+&lt;/sap:outbound-endpoint&gt;
+
+&lt;!-- Transform SAP response for Agentforce --&gt;
+&lt;ee:transform&gt;
+    &lt;ee:message&gt;
+        &lt;ee:set-payload&gt;&lt;![CDATA[%dw 2.0
+output application/json
+---
+{
+    productId: payload.MATERIAL,
+    availableQuantity: payload.STOCK_QTY as Number,
+    lastUpdated: now(),
+    status: if(payload.STOCK_QTY as Number > 0) "Available" else "Out of Stock",
+    location: payload.STORAGE_LOCATION,
+    recommendedAction: if(payload.STOCK_QTY as Number >= vars.requestedQty) 
+                        "proceed_with_order" 
+                        else "suggest_alternative"
+}]]&gt;&lt;/ee:set-payload&gt;
+    &lt;/ee:message&gt;
+&lt;/ee:transform&gt;
+                    </div>
+                </div>
+
+                <div class="info-box warning">
+                    <div class="info-box-title">⚠️ Security Note</div>
+                    <p>Ensure your SAP system credentials are properly configured in secure properties. Never hardcode credentials in your flows.</p>
+                </div>
+
+                <h3>Error Handling</h3>
+                <p>Implement proper error handling for SAP connectivity issues:</p>
+                <ul>
+                    <li>Connection timeouts and retries</li>
+                    <li>SAP system unavailability fallback responses</li>
+                    <li>Data validation and transformation errors</li>
+                </ul>
+            </div>
+            <div class="step-navigation">
+                <button class="nav-btn secondary" onclick="prevStep()">
+                    <span>←</span> Previous
+                </button>
+                <button class="nav-btn" onclick="nextStep()">
+                    Next Step <span>→</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Step 4: Testing and Validation -->
+        <section class="step-section" data-step="4">
+            <div class="step-header">
+                <div class="step-number">4</div>
+                <div class="step-title">Testing and Validation</div>
+                <div class="step-description">Test the complete integration and validate AI responses work correctly</div>
+            </div>
+            <div class="step-content">
+                <p>Let's thoroughly test the integration between Agentforce, MuleSoft, and SAP systems.</p>
+                
+                <h3>Testing Checklist</h3>
+                <ol>
+                    <li>Deploy your Mule application to CloudHub</li>
+                    <li>Test the HTTP endpoint directly with Postman or curl</li>
+                    <li>Verify Agentforce can successfully call your endpoint</li>
+                    <li>Check SAP integration returns correct inventory data</li>
+                    <li>Validate end-to-end conversation flow</li>
+                </ol>
+
+                <h3>Sample Test Payload</h3>
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-language">JSON - Test Request</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+                    <div class="code-content">
+{
+    "productId": "MAT-12345",
+    "requestedQuantity": 10,
+    "customerId": "CUST-67890",
+    "agentContext": {
+        "conversationId": "conv-abc123",
+        "userIntent": "check_inventory",
+        "previousContext": "customer_inquiry"
+    }
+}
+                    </div>
+                </div>
+
+                <h3>Expected Response</h3>
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-language">JSON - Expected Response</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+                    <div class="code-content">
+{
+    "productId": "MAT-12345",
+    "availableQuantity": 150,
+    "lastUpdated": "2024-01-15T10:30:00Z",
+    "status": "Available",
+    "location": "WH001",
+    "canFulfill": true,
+    "recommendedAction": "proceed_with_order",
+    "agentResponse": {
+        "message": "Great news! We have 150 units of MAT-12345 in stock. I can process your order for 10 units right away.",
+        "confidence": 0.98,
+        "suggestedActions": ["place_order", "check_pricing", "view_alternatives"]
+    }
+}
+                    </div>
+                </div>
+
+                <div class="info-box tip">
+                    <div class="info-box-title">🎯 Testing Tips</div>
+                    <ul>
+                        <li>Test with both available and out-of-stock scenarios</li>
+                        <li>Verify error handling with invalid product IDs</li>
+                        <li>Check response times are acceptable for real-time chat</li>
+                        <li>Test with different customer contexts and intents</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="step-navigation">
+                <button class="nav-btn secondary" onclick="prevStep()">
+                    <span>←</span> Previous
+                </button>
+                <button class="nav-btn" onclick="nextStep()">
+                    Complete Workshop <span>→</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Step 5: Completion -->
+        <section class="step-section" data-step="5">
+            <div class="completion-section">
+                <div class="completion-icon">🏆</div>
+                <div class="completion-title">Workshop Completed!</div>
+                <div class="completion-text">
+                    Congratulations! You've successfully integrated Salesforce Agentforce with MuleSoft and SAP for real-time inventory management. Your AI agents can now provide intelligent responses based on live inventory data.
+                </div>
+                <a href="#" class="download-certificate" onclick="downloadCertificate()">
+                    Download Certificate
+                </a>
+            </div>
+            <div class="step-navigation">
+                <button class="nav-btn secondary" onclick="prevStep()">
+                    <span>←</span> Previous
+                </button>
+                <a href="../" class="nav-btn">
+                    Back to Workshops <span>🏠</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        let currentStep = 0;
+        const totalSteps = 6;
+
+        function updateNavigation() {
+            // Update step numbers
+            document.getElementById('currentStep').textContent = currentStep + 1;
+            
+            // Update navigation steps
+            document.querySelectorAll('.nav-step').forEach((step, index) => {
+                step.classList.remove('active', 'completed');
+                if (index === currentStep) {
+                    step.classList.add('active');
+                } else if (index < currentStep) {
+                    step.classList.add('completed');
+                }
+            });
+
+            // Show/hide step sections
+            document.querySelectorAll('.step-section').forEach((section, index) => {
+                section.classList.remove('active');
+                if (index === currentStep) {
+                    section.classList.add('active');
+                }
+            });
+
+            // Track progress
+            if (window.trackLabProgress) {
+                window.trackLabProgress('agentforce-retail', currentStep, totalSteps);
+            }
+        }
+
+        function goToStep(stepNumber) {
+            if (stepNumber >= 0 && stepNumber < totalSteps) {
+                currentStep = stepNumber;
+                updateNavigation();
+            }
+        }
+
+        function nextStep() {
+            if (currentStep < totalSteps - 1) {
+                currentStep++;
+                updateNavigation();
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 0) {
+                currentStep--;
+                updateNavigation();
+            }
+        }
+
+        function copyCode(button) {
+            const codeContainer = button.closest('.code-container');
+            const codeContent = codeContainer.querySelector('.code-content').textContent;
+            
+            navigator.clipboard.writeText(codeContent).then(() => {
+                const originalText = button.textContent;
+                button.textContent = 'Copied!';
+                button.classList.add('copied');
+                
+                // Track code copy
+                if (window.trackCodeCopy) {
+                    const language = codeContainer.querySelector('.code-language').textContent;
+                    window.trackCodeCopy('agentforce-retail', language);
+                }
+                
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.classList.remove('copied');
+                }, 2000);
+            });
+        }
+
+        function downloadCertificate() {
+            // Track certificate download
+            if (window.muleAnalytics) {
+                window.muleAnalytics.trackEvent('certificate_download', {
+                    workshop_id: 'agentforce-retail',
+                    completion_time: new Date().toISOString()
+                });
+            }
+            
+            alert('Certificate download feature coming soon! You have successfully completed the workshop.');
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') prevStep();
+            if (e.key === 'ArrowRight') nextStep();
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            updateNavigation();
+            
+            // Track workshop start
+            if (window.trackLabStart) {
+                window.trackLabStart('agentforce-retail', 'Agentforce + Retail Accelerator 2.0');
+            }
+        });
+    </script>
+</body>
+</html>

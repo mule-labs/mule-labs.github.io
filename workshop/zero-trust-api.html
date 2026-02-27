@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zero-Trust API Design Workshop - MuleLabs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Google Codelabs Stylesheet (Same as agentforce-retail) -->
+    <style>
+        :root {
+            --mule-blue: #00A1DF;
+            --mule-dark: #032D60;
+            --mule-sky: #6AC1EE;
+            --primary-color: var(--mule-blue);
+            --primary-color-dark: var(--mule-dark);
+            --accent-color: var(--mule-sky);
+            --background-color: #f8f9fa;
+            --surface-color: #ffffff;
+            --on-surface-color: #1f2937;
+            --border-color: #e5e7eb;
+            --step-number-color: var(--mule-blue);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--on-surface-color);
+            background-color: var(--background-color);
+        }
+
+        /* Header */
+        .workshop-header {
+            background: linear-gradient(135deg, var(--primary-color-dark), var(--primary-color));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .workshop-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .workshop-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .workshop-meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Navigation */
+        .workshop-nav {
+            background: var(--surface-color);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-steps {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-step {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            background: #f3f4f6;
+            color: #6b7280;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .nav-step:hover {
+            background: #e5e7eb;
+        }
+
+        .nav-step.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .nav-step.completed {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .nav-progress {
+            font-size: 0.9rem;
+            color: #6b7280;
+        }
+
+        /* Main Content */
+        .workshop-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .step-section {
+            background: var(--surface-color);
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            display: none;
+        }
+
+        .step-section.active {
+            display: block;
+        }
+
+        .step-header {
+            background: linear-gradient(90deg, var(--primary-color), var(--primary-color-dark));
+            color: white;
+            padding: 2rem;
+        }
+
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .step-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .step-description {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .step-content {
+            padding: 2rem;
+        }
+
+        .step-content h3 {
+            color: var(--primary-color-dark);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .step-content h3:first-child {
+            margin-top: 0;
+        }
+
+        .step-content p {
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .step-content ul, .step-content ol {
+            margin: 1rem 0 1rem 2rem;
+        }
+
+        .step-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Code Blocks */
+        .code-container {
+            background: #1e293b;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            overflow: hidden;
+        }
+
+        .code-header {
+            background: #334155;
+            padding: 0.75rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .code-language {
+            color: var(--accent-color);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .copy-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: var(--primary-color-dark);
+        }
+
+        .copy-btn.copied {
+            background: #10b981;
+        }
+
+        .code-content {
+            padding: 1.5rem;
+            color: #e2e8f0;
+            font-family: 'Fira Code', 'Monaco', 'Cascadia Code', monospace;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            overflow-x: auto;
+        }
+
+        /* Info Boxes */
+        .info-box {
+            border-left: 4px solid;
+            border-radius: 4px;
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            background: #f8fafc;
+        }
+
+        .info-box.note {
+            border-color: var(--primary-color);
+            background: #eff6ff;
+        }
+
+        .info-box.tip {
+            border-color: #10b981;
+            background: #ecfdf5;
+        }
+
+        .info-box.warning {
+            border-color: #f59e0b;
+            background: #fffbeb;
+        }
+
+        .info-box-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Navigation Buttons */
+        .step-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .nav-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .nav-btn:hover {
+            background: var(--primary-color-dark);
+            transform: translateY(-1px);
+        }
+
+        .nav-btn:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .nav-btn.secondary {
+            background: transparent;
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+        }
+
+        .nav-btn.secondary:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .workshop-title {
+                font-size: 2rem;
+            }
+
+            .workshop-meta {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-steps {
+                flex-wrap: wrap;
+            }
+
+            .workshop-container {
+                padding: 1rem;
+            }
+
+            .step-header, .step-content {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Completion Certificate */
+        .completion-section {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-color-dark));
+            color: white;
+            border-radius: 12px;
+        }
+
+        .completion-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .completion-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .completion-text {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .download-certificate {
+            background: white;
+            color: var(--primary-color);
+            padding: 0.75rem 2rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: all 0.2s;
+        }
+
+        .download-certificate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <!-- Workshop Header -->
+    <header class="workshop-header">
+        <div class="workshop-title">Zero-Trust API Design</div>
+        <div class="workshop-subtitle">
+            Securing your MuleSoft ecosystem with modern OIDC and policy injection techniques
+        </div>
+        <div class="workshop-meta">
+            <div class="meta-item">
+                <span>⏱</span>
+                <span>30 Minutes</span>
+            </div>
+            <div class="meta-item">
+                <span>🎯</span>
+                <span>Intermediate</span>
+            </div>
+            <div class="meta-item">
+                <span>🏷</span>
+                <span>Security, OIDC, Policies</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="workshop-nav">
+        <div class="nav-container">
+            <div class="nav-steps">
+                <a class="nav-step active" data-step="0" onclick="goToStep(0)">Overview</a>
+                <a class="nav-step" data-step="1" onclick="goToStep(1)">Zero-Trust Principles</a>
+                <a class="nav-step" data-step="2" onclick="goToStep(2)">OIDC Setup</a>
+                <a class="nav-step" data-step="3" onclick="goToStep(3)">Policy Implementation</a>
+                <a class="nav-step" data-step="4" onclick="goToStep(4)">Completion</a>
+            </div>
+            <div class="nav-progress">
+                <span id="currentStep">1</span> / <span id="totalSteps">5</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="workshop-container">
+        <!-- Step 0: Overview -->
+        <section class="step-section active" data-step="0">
+            <div class="step-header">
+                <div class="step-number">🛡️</div>
+                <div class="step-title">Zero-Trust API Security Overview</div>
+                <div class="step-description">Learn the fundamentals of implementing zero-trust architecture for your APIs</div>
+            </div>
+            <div class="step-content">
+                <h3>What you'll learn</h3>
+                <ul>
+                    <li>Implement zero-trust architecture principles for API security</li>
+                    <li>Configure OpenID Connect (OIDC) for secure authentication</li>
+                    <li>Create and deploy comprehensive security policies</li>
+                    <li>Monitor and audit API security across your ecosystem</li>
+                </ul>
+
+                <h3>Prerequisites</h3>
+                <ul>
+                    <li>Basic understanding of API security concepts</li>
+                    <li>Familiarity with OAuth 2.0 and authentication flows</li>
+                    <li>Access to Anypoint Platform with security capabilities</li>
+                    <li>Understanding of MuleSoft policy development</li>
+                </ul>
+
+                <div class="info-box note">
+                    <div class="info-box-title">🔒 Security Focus</div>
+                    <p>This workshop covers advanced security concepts. Ensure you have the necessary permissions and access to security configurations in your Anypoint Platform environment.</p>
+                </div>
+            </div>
+            <div class="step-navigation">
+                <div></div>
+                <button class="nav-btn" onclick="nextStep()">
+                    Start Workshop <span>→</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Step 1: Zero-Trust Principles -->
+        <section class="step-section" data-step="1">
+            <div class="step-header">
+                <div class="step-number">1</div>
+                <div class="step-title">Zero-Trust Architecture Principles</div>
+                <div class="step-description">Understanding the core concepts and implementation strategies</div>
+            </div>
+            <div class="step-content">
+                <p>Zero-trust architecture operates on the principle of "never trust, always verify." Let's implement these concepts in your MuleSoft environment.</p>
+                
+                <h3>Core Principles</h3>
+                <ol>
+                    <li><strong>Verify explicitly:</strong> Always authenticate and authorize based on available data points</li>
+                    <li><strong>Use least privilege access:</strong> Limit user access with just enough permissions</li>
+                    <li><strong>Assume breach:</strong> Minimize blast radius and segment access</li>
+                </ol>
+
+                <h3>MuleSoft Zero-Trust Implementation</h3>
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-language">YAML - API Manager Policy Configuration</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+                    <div class="code-content">
+# Zero-Trust Policy Chain Configuration
+policies:
+  - policyRef:
+      name: "client-id-enforcement"
+    configurationParameters:
+      credentialsOriginHasHttpBasicAuthenticationHeader: "true"
+  - policyRef:
+      name: "oauth-2.0-access-token-enforcement"
+    configurationParameters:
+      scopes: "read write admin"
+      scopeValidationCriteria: "CONTAINS_ALL"
+  - policyRef:  
+      name: "ip-whitelist"
+    configurationParameters:
+      ipExpression: "#[attributes.headers['x-forwarded-for']]"
+      whiteList: "10.0.0.0/8,172.16.0.0/12,192.168.0.0/16"
+  - policyRef:
+      name: "rate-limiting"
+    configurationParameters:
+      maximumRequests: 100
+      timePeriodInMilliseconds: 60000
+                    </div>
+                </div>
+
+                <div class="info-box tip">
+                    <div class="info-box-title">💡 Best Practice</div>
+                    <p>Apply security policies at multiple layers: API Gateway, application level, and data access level for comprehensive protection.</p>
+                </div>
+            </div>
+            <div class="step-navigation">
+                <button class="nav-btn secondary" onclick="prevStep()">
+                    <span>←</span> Previous
+                </button>
+                <button class="nav-btn" onclick="nextStep()">
+                    Next Step <span>→</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Step 2: OIDC Configuration -->
+        <section class="step-section" data-step="2">
+            <div class="step-header">
+                <div class="step-number">2</div>
+                <div class="step-title">OpenID Connect Configuration</div>
+                <div class="step-description">Setting up OIDC for secure authentication and authorization</div>
+            </div>
+            <div class="step-content">
+                <p>Configure OpenID Connect to establish secure, standards-based authentication for your APIs.</p>
+                
+                <h3>OIDC Provider Configuration</h3>
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-language">XML - OIDC Configuration</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+                    <div class="code-content">
+&lt;oauth2-provider:config name="oidc-provider-config"&gt;
+    &lt;oauth2-provider:client-store&gt;
+        &lt;oauth2-provider:client 
+            clientId="${oidc.client.id}"
+            secret="${oidc.client.secret}"
+            type="CONFIDENTIAL"
+            clientName="MuleSoft API Client"&gt;
+            &lt;oauth2-provider:redirect-uris&gt;
+                &lt;oauth2-provider:redirect-uri&gt;
+                    ${oidc.redirect.uri}
+                &lt;/oauth2-provider:redirect-uri&gt;
+            &lt;/oauth2-provider:redirect-uris&gt;
+            &lt;oauth2-provider:authorized-grant-types&gt;
+                &lt;oauth2-provider:authorized-grant-type&gt;
+                    AUTHORIZATION_CODE
+                &lt;/oauth2-provider:authorized-grant-type&gt;
+                &lt;oauth2-provider:authorized-grant-type&gt;
+                    CLIENT_CREDENTIALS
+                &lt;/oauth2-provider:authorized-grant-type&gt;
+            &lt;/oauth2-provider:authorized-grant-types&gt;
+            &lt;oauth2-provider:scopes&gt;
+                &lt;oauth2-provider:scope&gt;read&lt;/oauth2-provider:scope&gt;
+                &lt;oauth2-provider:scope&gt;write&lt;/oauth2-provider:scope&gt;
+                &lt;oauth2-provider:scope&gt;admin&lt;/oauth2-provider:scope&gt;
+            &lt;/oauth2-provider:scopes&gt;
+        &lt;/oauth2-provider:client&gt;
+    &lt;/oauth2-provider:client-store&gt;
+&lt;/oauth2-provider:config&gt;
+                    </div>
+                </div>
+
+                <h3>JWT Token Validation</h3>
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-language">DataWeave - JWT Claims Validation</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+                    <div class="code-content">
+%dw 2.0
+output application/java
+---
+{
+    // Validate token expiration
+    isTokenValid: (payload.exp as Number) > (now() as Number / 1000),
+    
+    // Extract user context
+    userContext: {
+        userId: payload.sub,
+        email: payload.email,
+        roles: payload.roles default [],
+        organizationId: payload.org_id,
+        scopes: payload.scope splitBy " "
+    },
+    
+    // Security checks
+    securityValidation: {
+        issuerValid: payload.iss == vars.trustedIssuer,
+        audienceValid: payload.aud contains vars.expectedAudience,
+        tokenNotExpired: payload.exp > (now() as Seconds),
+        requiredScopesPresent: (payload.scope splitBy " ") contains "api:read"
+    }
+}
+                    </div>
+                </div>
+
+                <div class="info-box warning">
+                    <div class="info-box-title">⚠️ Security Reminder</div>
+                    <p>Always validate JWT signatures, expiration times, and issuer claims. Never trust token content without proper verification.</p>
+                </div>
+            </div>
+            <div class="step-navigation">
+                <button class="nav-btn secondary" onclick="prevStep()">
+                    <span>←</span> Previous
+                </button>
+                <button class="nav-btn" onclick="nextStep()">
+                    Next Step <span>→</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Step 3: Policy Implementation -->
+        <section class="step-section" data-step="3">
+            <div class="step-header">
+                <div class="step-number">3</div>
+                <div class="step-title">Security Policy Implementation</div>
+                <div class="step-description">Creating and deploying comprehensive security policies</div>
+            </div>
+            <div class="step-content">
+                <p>Implement layered security policies that enforce zero-trust principles across your API ecosystem.</p>
+                
+                <h3>Custom Security Policy</h3>
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-language">XML - Zero-Trust Policy Template</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+                    <div class="code-content">
+&lt;flow name="zero-trust-validation-flow"&gt;
+    &lt;!-- 1. Client Certificate Validation --&gt;
+    &lt;choice&gt;
+        &lt;when expression="#[attributes.clientCertificate != null]"&gt;
+            &lt;logger message="Client certificate present: #[attributes.clientCertificate.subject]"/&gt;
+        &lt;/when&gt;
+        &lt;otherwise&gt;
+            &lt;raise-error type="SECURITY:UNAUTHORIZED" description="Client certificate required"/&gt;
+        &lt;/otherwise&gt;
+    &lt;/choice&gt;
+    
+    &lt;!-- 2. JWT Token Validation --&gt;
+    &lt;jwt:validate-token config-ref="jwt-config" token="#[attributes.headers.authorization]"/&gt;
+    
+    &lt;!-- 3. Scope and Role Validation --&gt;
+    &lt;ee:transform&gt;
+        &lt;ee:variables&gt;
+            &lt;ee:set-variable variableName="userRoles"&gt;
+                #[payload.roles]
+            &lt;/ee:set-variable&gt;
+            &lt;ee:set-variable variableName="requiredRole"&gt;
+                #[attributes.uriParams.resourceType ++ ":access"]
+            &lt;/ee:set-variable&gt;
+        &lt;/ee:variables&gt;
+    &lt;/ee:transform&gt;
+    
+    &lt;choice&gt;
+        &lt;when expression="#[vars.userRoles contains vars.requiredRole]"&gt;
+            &lt;logger message="Access granted for role: #[vars.requiredRole]"/&gt;
+        &lt;/when&gt;
+        &lt;otherwise&gt;
+            &lt;raise-error type="SECURITY:FORBIDDEN" description="Insufficient permissions"/&gt;
+        &lt;/otherwise&gt;
+    &lt;/choice&gt;
+    
+    &lt;!-- 4. Audit Logging --&gt;
+    &lt;logger level="INFO" message="Access granted to user: #[payload.sub] for resource: #[attributes.requestPath]"/&gt;
+&lt;/flow&gt;
+                    </div>
+                </div>
+
+                <h3>Policy Deployment Strategy</h3>
+                <ul>
+                    <li>Apply policies in order of security criticality</li>
+                    <li>Use policy templates for consistent deployment</li>
+                    <li>Implement centralized policy management</li>
+                    <li>Monitor policy performance and effectiveness</li>
+                </ul>
+
+                <div class="info-box tip">
+                    <div class="info-box-title">🎯 Implementation Tip</div>
+                    <p>Start with permissive policies and gradually tighten security constraints. This approach helps identify integration issues without breaking existing functionality.</p>
+                </div>
+            </div>
+            <div class="step-navigation">
+                <button class="nav-btn secondary" onclick="prevStep()">
+                    <span>←</span> Previous
+                </button>
+                <button class="nav-btn" onclick="nextStep()">
+                    Complete Workshop <span>→</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Step 4: Completion -->
+        <section class="step-section" data-step="4">
+            <div class="completion-section">
+                <div class="completion-icon">🛡️</div>
+                <div class="completion-title">Zero-Trust Security Mastered!</div>
+                <div class="completion-text">
+                    Excellent work! You've successfully implemented zero-trust architecture principles in your MuleSoft environment. Your APIs are now secured with modern OIDC authentication and comprehensive policy enforcement.
+                </div>
+                <a href="#" class="download-certificate" onclick="downloadCertificate()">
+                    Download Certificate
+                </a>
+            </div>
+            <div class="step-navigation">
+                <button class="nav-btn secondary" onclick="prevStep()">
+                    <span>←</span> Previous
+                </button>
+                <a href="../" class="nav-btn">
+                    Back to Workshops <span>🏠</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        let currentStep = 0;
+        const totalSteps = 5;
+
+        function updateNavigation() {
+            document.getElementById('currentStep').textContent = currentStep + 1;
+            
+            document.querySelectorAll('.nav-step').forEach((step, index) => {
+                step.classList.remove('active', 'completed');
+                if (index === currentStep) {
+                    step.classList.add('active');
+                } else if (index < currentStep) {
+                    step.classList.add('completed');
+                }
+            });
+
+            document.querySelectorAll('.step-section').forEach((section, index) => {
+                section.classList.remove('active');
+                if (index === currentStep) {
+                    section.classList.add('active');
+                }
+            });
+
+            if (window.trackLabProgress) {
+                window.trackLabProgress('zero-trust-api', currentStep, totalSteps);
+            }
+        }
+
+        function goToStep(stepNumber) {
+            if (stepNumber >= 0 && stepNumber < totalSteps) {
+                currentStep = stepNumber;
+                updateNavigation();
+            }
+        }
+
+        function nextStep() {
+            if (currentStep < totalSteps - 1) {
+                currentStep++;
+                updateNavigation();
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 0) {
+                currentStep--;
+                updateNavigation();
+            }
+        }
+
+        function copyCode(button) {
+            const codeContainer = button.closest('.code-container');
+            const codeContent = codeContainer.querySelector('.code-content').textContent;
+            
+            navigator.clipboard.writeText(codeContent).then(() => {
+                const originalText = button.textContent;
+                button.textContent = 'Copied!';
+                button.classList.add('copied');
+                
+                if (window.trackCodeCopy) {
+                    const language = codeContainer.querySelector('.code-language').textContent;
+                    window.trackCodeCopy('zero-trust-api', language);
+                }
+                
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.classList.remove('copied');
+                }, 2000);
+            });
+        }
+
+        function downloadCertificate() {
+            if (window.muleAnalytics) {
+                window.muleAnalytics.trackEvent('certificate_download', {
+                    workshop_id: 'zero-trust-api',
+                    completion_time: new Date().toISOString()
+                });
+            }
+            
+            alert('Certificate download feature coming soon! You have successfully completed the workshop.');
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') prevStep();
+            if (e.key === 'ArrowRight') nextStep();
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateNavigation();
+            
+            if (window.trackLabStart) {
+                window.trackLabStart('zero-trust-api', 'Zero-Trust API Design');
+            }
+        });
+    </script>
+</body>
+</html>

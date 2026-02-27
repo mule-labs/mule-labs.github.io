@@ -1,0 +1,169 @@
+{
+  "labs": [
+    {
+      "id": "agentforce-retail",
+      "title": "Agentforce + Retail Accelerator 2.0",
+      "description": "Learn how to connect Salesforce AI Agents to legacy SAP inventory via MuleSoft in real-time.",
+      "category": "accelerator",
+      "tags": ["ai", "agents", "salesforce", "sap", "retail"],
+      "difficulty": "advanced",
+      "duration": 45,
+      "featured": true,
+      "prerequisites": ["Basic MuleSoft knowledge", "Salesforce fundamentals", "API concepts"],
+      "learningObjectives": [
+        "Connect Agentforce to MuleSoft flows",
+        "Integrate SAP systems with real-time data",
+        "Implement AI-driven inventory management",
+        "Build secure API connections"
+      ],
+      "steps": [
+        {
+          "title": "Setup and Prerequisites",
+          "duration": 5,
+          "content": "Setting up your development environment and understanding the architecture."
+        },
+        {
+          "title": "Configure Agentforce Integration",
+          "duration": 15,
+          "content": "Create and configure Agentforce agents with MuleSoft connectivity."
+        },
+        {
+          "title": "SAP System Integration",
+          "duration": 15,
+          "content": "Connect to SAP systems and implement real-time data synchronization."
+        },
+        {
+          "title": "Testing and Validation", 
+          "duration": 10,
+          "content": "Test the complete integration and validate AI responses."
+        }
+      ]
+    },
+    {
+      "id": "zero-trust-api",
+      "title": "Zero-Trust API Design",
+      "description": "Securing your MuleSoft ecosystem with modern OIDC and policy injection.",
+      "category": "architecture", 
+      "tags": ["security", "oidc", "policies", "zero-trust"],
+      "difficulty": "intermediate",
+      "duration": 30,
+      "featured": false,
+      "prerequisites": ["API security basics", "OAuth 2.0 understanding"],
+      "learningObjectives": [
+        "Implement zero-trust architecture",
+        "Configure OIDC authentication",
+        "Create security policies",
+        "Monitor API security"
+      ],
+      "steps": [
+        {
+          "title": "Zero-Trust Principles",
+          "duration": 8,
+          "content": "Understanding zero-trust architecture and its application to APIs."
+        },
+        {
+          "title": "OIDC Configuration",
+          "duration": 12,
+          "content": "Setting up OpenID Connect for secure authentication."
+        },
+        {
+          "title": "Policy Implementation",
+          "duration": 10,
+          "content": "Creating and deploying security policies across your API ecosystem."
+        }
+      ]
+    },
+    {
+      "id": "dataweave-llms",
+      "title": "DataWeave for LLMs",
+      "description": "Prepping JSON payloads for context window optimization.",
+      "category": "ai",
+      "tags": ["dataweave", "llm", "json", "optimization"],
+      "difficulty": "beginner",
+      "duration": 15,
+      "featured": false,
+      "prerequisites": ["Basic DataWeave knowledge"],
+      "learningObjectives": [
+        "Optimize JSON for LLM consumption",
+        "Reduce token usage",
+        "Structure data for AI processing",
+        "Implement efficient transformations"
+      ],
+      "steps": [
+        {
+          "title": "Understanding LLM Requirements",
+          "duration": 5,
+          "content": "Learn how LLMs process JSON and token limitations."
+        },
+        {
+          "title": "DataWeave Optimization Techniques",
+          "duration": 10,
+          "content": "Implement DataWeave transformations for optimal LLM input."
+        }
+      ]
+    },
+    {
+      "id": "anypoint-code-builder",
+      "title": "Anypoint Code Builder (ACB) Masterclass",
+      "description": "Stop using Studio. Start using the cloud-native IDE for faster development cycles and built-in CI/CD.",
+      "category": "workshop",
+      "tags": ["acb", "ide", "cicd", "development"],
+      "difficulty": "beginner",
+      "duration": 60,
+      "featured": false,
+      "prerequisites": ["Basic MuleSoft experience"],
+      "learningObjectives": [
+        "Master ACB interface and features",
+        "Set up CI/CD pipelines",
+        "Optimize development workflows",
+        "Deploy applications efficiently"
+      ],
+      "steps": [
+        {
+          "title": "ACB Setup and Overview",
+          "duration": 15,
+          "content": "Getting started with Anypoint Code Builder and understanding its advantages."
+        },
+        {
+          "title": "Development Workflow",
+          "duration": 25,
+          "content": "Building applications with ACB's enhanced development experience."
+        },
+        {
+          "title": "CI/CD Integration",
+          "duration": 20,
+          "content": "Setting up automated deployment pipelines and best practices."
+        }
+      ]
+    },
+    {
+      "id": "mulesoft-slack-ai",
+      "title": "MuleSoft + Slack AI",
+      "description": "Triggering flows directly from Slack conversations.",
+      "category": "poc",
+      "tags": ["slack", "ai", "automation", "chatbots"],
+      "difficulty": "intermediate",
+      "duration": 20,
+      "featured": false,
+      "prerequisites": ["Slack API basics", "MuleSoft connectors"],
+      "learningObjectives": [
+        "Integrate Slack with MuleSoft",
+        "Create conversational workflows",
+        "Implement AI-powered responses",
+        "Build interactive Slack apps"
+      ],
+      "steps": [
+        {
+          "title": "Slack App Configuration",
+          "duration": 8,
+          "content": "Setting up Slack app and configuring webhooks."
+        },
+        {
+          "title": "MuleSoft Flow Integration",
+          "duration": 12,
+          "content": "Creating flows that respond to Slack events and commands."
+        }
+      ]
+    }
+  ]
+}

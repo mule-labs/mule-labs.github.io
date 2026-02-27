@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A2A Integration Workshop - MuleLabs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Google Codelabs Stylesheet -->
+    <style>
+        :root {
+            --mule-blue: #00A1DF;
+            --mule-dark: #032D60;
+            --mule-sky: #6AC1EE;
+            --primary-color: var(--mule-blue);
+            --primary-color-dark: var(--mule-dark);
+            --accent-color: var(--mule-sky);
+            --background-color: #f8f9fa;
+            --surface-color: #ffffff;
+            --on-surface-color: #1f2937;
+            --border-color: #e5e7eb;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--on-surface-color);
+            background-color: var(--background-color);
+        }
+
+        /* Header */
+        .workshop-header {
+            background: linear-gradient(135deg, var(--primary-color-dark), var(--primary-color));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .workshop-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .workshop-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .workshop-meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Main Content */
+        .workshop-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .coming-soon-section {
+            background: var(--surface-color);
+            border-radius: 12px;
+            padding: 4rem 2rem;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-top: 2rem;
+        }
+
+        .coming-soon-icon {
+            font-size: 5rem;
+            margin-bottom: 2rem;
+        }
+
+        .coming-soon-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color-dark);
+            margin-bottom: 1rem;
+        }
+
+        .coming-soon-text {
+            font-size: 1.2rem;
+            color: #6b7280;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .preview-content {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .preview-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--primary-color-dark);
+            margin-bottom: 1rem;
+        }
+
+        .preview-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .preview-list li {
+            padding: 0.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .preview-list li::before {
+            content: '🔗';
+            font-size: 1.2rem;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 3rem;
+        }
+
+        .nav-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .nav-btn:hover {
+            background: var(--primary-color-dark);
+            transform: translateY(-1px);
+        }
+
+        .nav-btn.secondary {
+            background: transparent;
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+        }
+
+        .nav-btn.secondary:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .notify-form {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            border: 2px solid var(--primary-color);
+            margin-top: 2rem;
+        }
+
+        .notify-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--primary-color-dark);
+        }
+
+        .form-group {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .form-input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(0, 161, 223, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .workshop-title {
+                font-size: 2rem;
+            }
+            
+            .workshop-meta {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .workshop-container {
+                padding: 1rem;
+            }
+            
+            .form-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Workshop Header -->
+    <header class="workshop-header">
+        <div class="workshop-title">A2A Integration Workshop</div>
+        <div class="workshop-subtitle">
+            Master Application-to-Agent communication patterns and build intelligent automation workflows
+        </div>
+        <div class="workshop-meta">
+            <div class="meta-item">
+                <span>⏱</span>
+                <span>75 Minutes</span>
+            </div>
+            <div class="meta-item">
+                <span>🎯</span>
+                <span>Advanced</span>
+            </div>
+            <div class="meta-item">
+                <span>🏷</span>
+                <span>A2A, Agents, Automation</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="workshop-container">
+        <div class="coming-soon-section">
+            <div class="coming-soon-icon">🚧</div>
+            <h1 class="coming-soon-title">Workshop Coming Soon!</h1>
+            <p class="coming-soon-text">
+                We're crafting an amazing A2A Integration workshop that will teach you how to build seamless 
+                communication between applications and AI agents. This hands-on experience will be available soon!
+            </p>
+
+            <div class="preview-content">
+                <h3 class="preview-title">What you'll learn in this workshop:</h3>
+                <ul class="preview-list">
+                    <li>Application-to-Agent communication patterns</li>
+                    <li>Building intelligent automation workflows</li>
+                    <li>Event-driven agent interactions</li>
+                    <li>Real-time data synchronization between apps and agents</li>
+                    <li>Security best practices for A2A communications</li>
+                    <li>Monitoring and troubleshooting agent integrations</li>
+                </ul>
+            </div>
+
+            <div class="notify-form">
+                <h3 class="notify-title">Get notified when this workshop launches:</h3>
+                <form class="form-group" onsubmit="notifyMe(event)">
+                    <input type="email" class="form-input" placeholder="Enter your email address" required>
+                    <button type="submit" class="nav-btn">Notify Me</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="../learning-paths.html" class="nav-btn secondary">
+                <span>←</span> Back to Learning Paths
+            </a>
+            <a href="../workshop/agentforce-retail.html" class="nav-btn">
+                Try Agentforce Workshop <span>→</span>
+            </a>
+        </div>
+    </main>
+
+    <script>
+        // Track coming soon page view
+        if (window.muleAnalytics) {
+            window.muleAnalytics.trackEvent('coming_soon_view', {
+                workshop_id: 'a2a-integration',
+                timestamp: new Date().toISOString()
+            });
+        }
+
+        function notifyMe(event) {
+            event.preventDefault();
+            const email = event.target.querySelector('input[type="email"]').value;
+            
+            // Track email signup
+            if (window.muleAnalytics) {
+                window.muleAnalytics.trackEvent('workshop_notify_signup', {
+                    workshop_id: 'a2a-integration',
+                    email_domain: email.split('@')[1],
+                    timestamp: new Date().toISOString()
+                });
+            }
+            
+            // Store in localStorage for now (in production, send to backend)
+            const notifications = JSON.parse(localStorage.getItem('workshop_notifications') || '[]');
+            notifications.push({
+                workshop: 'a2a-integration',
+                email: email,
+                timestamp: new Date().toISOString()
+            });
+            localStorage.setItem('workshop_notifications', JSON.stringify(notifications));
+            
+            alert('Thank you! We\'ll notify you when the A2A Integration Workshop is available.');
+            event.target.reset();
+        }
+    </script>
+</body>
+</html>

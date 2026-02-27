@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MuleSoft Learning Paths - Choose Your Journey | MuleLabs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --mule-blue: #00A1DF;
+            --mule-dark: #032D60;
+            --mule-sky: #6AC1EE;
+            --bg: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --text-main: #1e293b;
+            --shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 20px 40px rgba(0, 161, 223, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--mule-dark) 0%, var(--mule-blue) 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 20"><defs><radialGradient id="a" cx="50%" cy="0%" r="100%"><stop offset="0%" stop-color="%23ffffff" stop-opacity="0.1"/><stop offset="100%" stop-color="%23ffffff" stop-opacity="0"/></radialGradient></defs><rect width="100" height="20" fill="url(%23a)"/></svg>');
+            opacity: 0.5;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .congratulations {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .main-title {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #ffffff, var(--mule-sky));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Navigation Breadcrumb */
+        .breadcrumb {
+            background: white;
+            padding: 1rem 2rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .breadcrumb-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .breadcrumb a {
+            color: var(--mule-blue);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        /* Learning Paths Container */
+        .paths-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        /* Org Chart Layout */
+        .org-chart {
+            position: relative;
+            width: 100%;
+            padding: 2rem 0;
+        }
+
+        /* Foundation Level */
+        .foundation {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 120px;
+            position: relative;
+        }
+
+        .foundation-card {
+            background: linear-gradient(135deg, var(--mule-blue), var(--mule-dark));
+            color: white;
+            padding: 2rem 3rem;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Main trunk line from foundation */
+        .foundation-card::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 80px;
+            background: var(--mule-blue);
+            z-index: 1;
+        }
+
+        .foundation-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .foundation-status {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+
+        /* Tree Structure Container */
+        .tree-container {
+            position: relative;
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Horizontal branching line */
+        .tree-container::before {
+            content: '';
+            position: absolute;
+            top: -40px;
+            left: 16.67%;
+            right: 16.67%;
+            height: 4px;
+            background: var(--mule-blue);
+            z-index: 1;
+        }
+
+        /* Center connection point */
+        .tree-container::after {
+            content: '';
+            position: absolute;
+            top: -42px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 8px;
+            background: var(--mule-blue);
+            border-radius: 50%;
+            z-index: 2;
+        }
+
+        /* Learning Paths Grid */
+        .paths-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            position: relative;
+        }
+
+        /* Vertical lines connecting to each path card */
+        .path-card::before {
+            content: '';
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 40px;
+            background: var(--mule-blue);
+            z-index: 1;
+        }
+
+        /* Path Cards */
+        .path-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            border: 2px solid transparent;
+            position: relative;
+        }
+
+        .path-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--mule-blue);
+        }
+
+        .path-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--mule-blue), var(--mule-sky));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin: 0 auto 1.5rem;
+            color: white;
+        }
+
+        .path-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--mule-dark);
+            margin-bottom: 1rem;
+        }
+
+        .path-description {
+            font-size: 1rem;
+            opacity: 0.8;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .path-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .path-features li {
+            font-size: 0.9rem;
+            padding: 0.3rem 0;
+            opacity: 0.7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .path-features li::before {
+            content: '✨';
+            font-size: 0.8rem;
+        }
+
+        .path-button {
+            background: var(--mule-blue);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .path-button:hover {
+            background: var(--mule-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Specializations Container */
+        .specializations-wrapper {
+            margin-top: 100px;
+            position: relative;
+        }
+
+        /* Tree branches from each path to specializations */
+        .path-card {
+            position: relative;
+        }
+
+        /* Vertical trunk from each path card */
+        .path-card::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 60px;
+            background: var(--mule-blue);
+            z-index: 1;
+        }
+
+        /* Individual specialization branches */
+        .specializations {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            position: relative;
+            flex-wrap: wrap;
+        }
+
+        .spec-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+            border: 1px solid #e2e8f0;
+            min-width: 200px;
+            opacity: 0.4;
+        }
+
+        .spec-card.active {
+            opacity: 1;
+            border-color: var(--mule-blue);
+        }
+
+        /* Connecting lines from paths to active specializations */
+        .spec-card.active::before {
+            content: '';
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 60px;
+            background: var(--mule-blue);
+            z-index: 1;
+        }
+
+        /* Branch connection point */
+        .spec-card.active::after {
+            content: '';
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translate(-50%, 50%);
+            width: 8px;
+            height: 8px;
+            background: var(--mule-blue);
+            border-radius: 50%;
+            z-index: 2;
+        }
+
+        .spec-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 161, 223, 0.1);
+            border-color: var(--mule-blue);
+        }
+
+        .spec-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .spec-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--mule-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .spec-duration {
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        /* Progress Indicators */
+        .progress-indicator {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .progress-step {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            position: relative;
+        }
+
+        .progress-step.completed {
+            background: var(--mule-blue);
+            color: white;
+        }
+
+        .progress-step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            right: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 2px;
+            background: #e2e8f0;
+        }
+
+        .progress-step.completed:not(:last-child)::after {
+            background: var(--mule-blue);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .paths-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+            }
+            
+            /* Adjust horizontal branch for 2 columns */
+            .tree-container::before {
+                left: 25%;
+                right: 25%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2rem;
+            }
+            
+            .paths-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            /* No horizontal branch for single column */
+            .tree-container::before {
+                display: none;
+            }
+            
+            /* Direct connections for mobile */
+            .path-card::before {
+                height: 80px;
+            }
+            
+            .paths-container {
+                padding: 2rem 1rem;
+            }
+            
+            .foundation {
+                margin-bottom: 100px;
+            }
+        }
+
+        /* Animation */
+        .path-card {
+            animation: fadeInUp 0.6s ease-out forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .path-card:nth-child(1) { animation-delay: 0.1s; }
+        .path-card:nth-child(2) { animation-delay: 0.2s; }
+        .path-card:nth-child(3) { animation-delay: 0.3s; }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Coming Soon Badge */
+        .coming-soon {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: #f59e0b;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            transform: rotate(15deg);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="congratulations">🎉 Congratulations on completing ACB Masterclass!</div>
+            <h1 class="main-title">Choose Your Learning Path</h1>
+            <p class="subtitle">Now that you've mastered Anypoint Code Builder, it's time to specialize. Choose your journey based on your interests and career goals.</p>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb">
+        <div class="breadcrumb-content">
+            <a href="../">🏠 Home</a>
+            <span>→</span>
+            <a href="../workshop/anypoint-code-builder.html">ACB Masterclass</a>
+            <span>→</span>
+            <span>Learning Paths</span>
+        </div>
+    </nav>
+
+    <!-- Progress Indicator -->
+    <div class="progress-indicator">
+        <div class="progress-step completed">✓</div>
+        <div class="progress-step">2</div>
+        <div class="progress-step">3</div>
+        <div class="progress-step">4</div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="paths-container">
+        <div class="org-chart">
+            <!-- Foundation Level -->
+            <div class="foundation">
+                <div class="foundation-card">
+                    <div class="foundation-title">✅ Anypoint Code Builder Mastery</div>
+                    <div class="foundation-status">Completed • Foundation Level</div>
+                </div>
+            </div>
+
+            <!-- Tree Structure -->
+            <div class="tree-container">
+                <!-- Learning Paths -->
+                <div class="paths-grid">
+                <!-- Agents & AI Path -->
+                <div class="path-card" onclick="selectPath('agents')">
+                    <div class="path-icon">🤖</div>
+                    <h2 class="path-title">AI Agents Journey</h2>
+                    <p class="path-description">Build intelligent automation and AI-powered integrations</p>
+                    <ul class="path-features">
+                        <li>Agentforce Integration</li>
+                        <li>A2A (Application-to-Agent)</li>
+                        <li>MCP Protocol Workshop</li>
+                        <li>Agent Fabric Development</li>
+                    </ul>
+                    <a href="#agents-path" class="path-button">Start AI Journey</a>
+                </div>
+
+                <!-- Integration Path -->
+                <div class="path-card" onclick="selectPath('integration')">
+                    <div class="path-icon">🔗</div>
+                    <h2 class="path-title">Integration Mastery</h2>
+                    <p class="path-description">Master composable architecture and system connectivity</p>
+                    <ul class="path-features">
+                        <li>Composable Architecture</li>
+                        <li>System Connectivity</li>
+                        <li>API-Led Connectivity</li>
+                        <li>Event-Driven Architecture</li>
+                    </ul>
+                    <a href="#integration-path" class="path-button">Master Integration</a>
+                </div>
+
+                <!-- Operations Path -->
+                <div class="path-card" onclick="selectPath('operations')">
+                    <div class="path-icon">⚙️</div>
+                    <h2 class="path-title">Operations Excellence</h2>
+                    <p class="path-description">Focus on governance, monitoring, and operational excellence</p>
+                    <ul class="path-features">
+                        <li>API Governance</li>
+                        <li>Monitoring & Analytics</li>
+                        <li>Performance Optimization</li>
+                        <li>Security Best Practices</li>
+                    </ul>
+                    <a href="#operations-path" class="path-button">Excel in Operations</a>
+                </div>
+                </div>
+            </div>
+
+            <!-- Specialization Workshops -->
+            <div class="specializations-wrapper">
+                <div class="specializations">
+                <!-- AI Agents Workshops -->
+                <div class="spec-card" id="agentforce-workshop">
+                    <div class="spec-icon">🚀</div>
+                    <div class="spec-title">Agentforce Deep Dive</div>
+                    <div class="spec-duration">90 mins</div>
+                </div>
+
+                <div class="spec-card" id="a2a-workshop">
+                    <div class="spec-icon">🔄</div>
+                    <div class="spec-title">A2A Integration</div>
+                    <div class="spec-duration">75 mins</div>
+                    <div class="coming-soon">Coming Soon</div>
+                </div>
+
+                <div class="spec-card" id="mcp-workshop">
+                    <div class="spec-icon">🌐</div>
+                    <div class="spec-title">MCP Protocol</div>
+                    <div class="spec-duration">60 mins</div>
+                    <div class="coming-soon">Coming Soon</div>
+                </div>
+
+                <div class="spec-card" id="governance-workshop">
+                    <div class="spec-icon">📋</div>
+                    <div class="spec-title">API Governance</div>
+                    <div class="spec-duration">45 mins</div>
+                    <div class="coming-soon">Coming Soon</div>
+                </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- JavaScript -->
+    <script>
+        // Track page view
+        if (window.muleAnalytics) {
+            window.muleAnalytics.trackEvent('learning_paths_view', {
+                source: 'acb_completion',
+                timestamp: new Date().toISOString()
+            });
+        }
+
+        function selectPath(pathType) {
+            // Track path selection
+            if (window.muleAnalytics) {
+                window.muleAnalytics.trackEvent('learning_path_selected', {
+                    path_type: pathType,
+                    timestamp: new Date().toISOString()
+                });
+            }
+
+            // Highlight selected path
+            document.querySelectorAll('.path-card').forEach(card => {
+                card.style.borderColor = 'transparent';
+                card.style.transform = 'translateY(0)';
+            });
+
+            // Highlight clicked path if event exists
+            if (window.event && window.event.currentTarget) {
+                window.event.currentTarget.style.borderColor = 'var(--mule-blue)';
+                window.event.currentTarget.style.transform = 'translateY(-10px)';
+            } else {
+                // Find and highlight the correct path card by path type
+                const pathSelectors = {
+                    'agents': 0,
+                    'integration': 1, 
+                    'operations': 2
+                };
+                const pathCards = document.querySelectorAll('.path-card');
+                const targetCard = pathCards[pathSelectors[pathType]];
+                if (targetCard) {
+                    targetCard.style.borderColor = 'var(--mule-blue)';
+                    targetCard.style.transform = 'translateY(-10px)';
+                }
+            }
+
+            // Show relevant workshops
+            showWorkshopsForPath(pathType);
+        }
+
+        function showWorkshopsForPath(pathType) {
+            const workshops = document.querySelectorAll('.spec-card');
+            
+            // Remove active class from all workshops first
+            workshops.forEach(workshop => {
+                workshop.classList.remove('active');
+            });
+
+            // Show relevant workshops based on path
+            const pathWorkshops = {
+                'agents': ['agentforce-workshop', 'a2a-workshop', 'mcp-workshop'],
+                'integration': ['agentforce-workshop'], // Agentforce is relevant to integration too
+                'operations': ['governance-workshop']
+            };
+
+            const relevantWorkshops = pathWorkshops[pathType] || [];
+            relevantWorkshops.forEach(workshopId => {
+                const workshop = document.getElementById(workshopId);
+                if (workshop) {
+                    workshop.classList.add('active');
+                }
+            });
+
+            // Update progress
+            updateProgress(pathType);
+        }
+
+        function updateProgress(pathType) {
+            const steps = document.querySelectorAll('.progress-step');
+            steps.forEach((step, index) => {
+                if (index <= 1) { // ACB completed + path selected
+                    step.classList.add('completed');
+                    step.innerHTML = '✓';
+                }
+            });
+        }
+
+        // Workshop click handlers
+        document.getElementById('agentforce-workshop').addEventListener('click', () => {
+            window.location.href = '../workshop/agentforce-retail.html';
+        });
+
+        document.getElementById('a2a-workshop').addEventListener('click', () => {
+            window.location.href = '../workshop/a2a-integration.html';
+        });
+
+        document.getElementById('mcp-workshop').addEventListener('click', () => {
+            alert('MCP Protocol Workshop coming soon! Learn about Model Context Protocol for AI agent interactions.');
+        });
+
+        document.getElementById('governance-workshop').addEventListener('click', () => {
+            alert('API Governance Workshop coming soon! Master enterprise-grade API management and policies.');
+        });
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', () => {
+            // Show all workshops initially with low opacity
+            const workshops = document.querySelectorAll('.spec-card');
+            workshops.forEach(workshop => {
+                workshop.classList.remove('active');
+            });
+
+            // Handle hash navigation
+            const hash = window.location.hash;
+            if (hash === '#agents-path') {
+                setTimeout(() => selectPath('agents'), 500);
+            } else if (hash === '#integration-path') {
+                setTimeout(() => selectPath('integration'), 500);
+            } else if (hash === '#operations-path') {
+                setTimeout(() => selectPath('operations'), 500);
+            }
+        });
+
+        // Add smooth scroll behavior for path buttons
+        document.querySelectorAll('.path-button').forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetPath = e.target.getAttribute('href').replace('#', '').replace('-path', '');
+                selectPath(targetPath);
+                
+                // Smooth scroll to specializations
+                document.querySelector('.specializations').scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

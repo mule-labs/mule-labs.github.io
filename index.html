@@ -63,18 +63,114 @@
         }
 
         h1 { font-size: 3.5rem; font-weight: 800; color: var(--mule-dark); line-height: 1.1; margin-bottom: 1rem; }
-        h1 span { background: linear-gradient(90deg, var(--mule-blue), var(--mule-dark)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        h1 span { 
+            background: linear-gradient(90deg, var(--mule-blue), var(--mule-dark)); 
+            -webkit-background-clip: text; 
+            background-clip: text;
+            -webkit-text-fill-color: transparent; 
+        }
         header p { font-size: 1.2rem; color: #64748b; max-width: 600px; margin: 0 auto; }
 
-        /* Bento Grid */
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 40px 20px;
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            grid-auto-rows: 220px;
-            gap: 20px;
+        /* Updated Card Styles */
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid rgba(255,255,255,0.5);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            height: auto;
+            min-height: 200px;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0,161,223,0.15);
+            border-color: var(--mule-blue);
+        }
+
+        .card.featured {
+            background: linear-gradient(135deg, var(--mule-dark), var(--mule-blue));
+            color: white;
+            min-height: 250px;
+        }
+
+        .card.featured .tag {
+            background: rgba(255,255,255,0.2);
+            color: var(--mule-sky);
+        }
+
+        .card.featured .btn {
+            background: white;
+            color: var(--mule-blue);
+        }
+
+        /* Card Content Structure */
+        .card-content {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .card-main {
+            flex: 1;
+        }
+
+        .content-info {
+            flex: 1;
+        }
+
+        .card h2 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            opacity: 0.85;
+            margin-bottom: 16px;
+        }
+
+        .content-type {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        .card .tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            background: rgba(0,161,223,0.1);
+            color: var(--mule-blue);
+            margin-bottom: 12px;
+        }
+
+        .card .meta {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-top: auto;
+            padding-top: 16px;
+            border-top: 1px solid rgba(0,0,0,0.06);
+        }
+
+        .card.featured .meta {
+            border-top-color: rgba(255,255,255,0.2);
         }
 
         .card {
@@ -95,9 +191,6 @@
         .card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,161,223,0.1); border-color: var(--mule-blue); }
 
         /* Bento Sizes */
-        .large { grid-column: span 2; grid-row: span 2; background: var(--mule-dark); color: white; }
-        .tall { grid-row: span 2; }
-        .wide { grid-column: span 2; }
 
         /* Content Styling */
         .card h2 { font-size: 1.5rem; font-weight: 700; margin-bottom: 10px; }
@@ -119,30 +212,379 @@
             width: fit-content;
         }
 
-        /* Search Bar */
+        /* Search & Quick Actions */
+        .search-section {
+            max-width: 800px;
+            margin: 0 auto 40px;
+            padding: 0 20px;
+        }
+
         .search-container {
-            grid-column: span 4;
             background: white;
-            border-radius: 100px;
-            padding: 15px 30px;
+            border-radius: 16px;
+            padding: 12px 20px;
             display: flex;
             align-items: center;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .search-container:focus-within {
+            border-color: var(--mule-blue);
+            box-shadow: 0 4px 20px rgba(0,161,223,0.15);
+        }
+
+        .search-input { 
+            border: none; 
+            outline: none; 
+            width: 100%; 
+            font-size: 1rem; 
+            margin-left: 12px; 
+            color: var(--text-main);
+            background: transparent;
+        }
+
+        .search-icon {
+            color: #64748b;
+            font-size: 1.1rem;
+        }
+
+        /* Quick Categories */
+        .quick-categories {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .category-tag {
+            background: rgba(0,161,223,0.1);
+            color: var(--mule-blue);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .category-tag:hover, .category-tag.active {
+            background: var(--mule-blue);
+            color: white;
+        }
+
+        /* Content Sections */
+        .content-sections {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            margin-bottom: 50px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--mule-dark);
+            margin: 0;
+        }
+
+        .section-subtitle {
+            font-size: 1rem;
+            color: #64748b;
+            margin-top: 5px;
+        }
+
+        .view-all {
+            color: var(--mule-blue);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .view-all:hover {
+            color: var(--mule-dark);
+        }
+
+        /* View Toggle */
+        .view-toggle {
+            display: flex;
+            align-items: center;
+            gap: 10px;
             margin-bottom: 20px;
         }
 
-        input { border: none; outline: none; width: 100%; font-size: 1.1rem; margin-left: 15px; color: var(--text-main); }
+        .view-toggle-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--mule-dark);
+        }
+
+        .view-button {
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            color: #64748b;
+            transition: all 0.2s;
+        }
+
+        .view-button.active {
+            background: var(--mule-blue);
+            color: white;
+            border-color: var(--mule-blue);
+        }
+
+        .view-button:hover:not(.active) {
+            background: #e2e8f0;
+        }
+
+        /* Card Grid Views */
+        .cards-grid {
+            display: grid;
+            gap: 20px;
+            transition: all 0.3s ease;
+        }
+
+        /* Grid View (Default) */
+        .cards-grid.grid-view {
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        }
+
+        .cards-grid.grid-view.featured {
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+        }
+
+        /* List View */
+        .cards-grid.list-view {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .cards-grid.list-view .card {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            padding: 16px 20px;
+            min-height: auto;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        .cards-grid.list-view .card-content {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .cards-grid.list-view .card-main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .cards-grid.list-view .card-main .tag {
+            flex-shrink: 0;
+            margin-bottom: 0;
+        }
+
+        .cards-grid.list-view .card-main .content-info {
+            flex: 1;
+        }
+
+        .cards-grid.list-view .card h2 {
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
+
+        .cards-grid.list-view .card p {
+            font-size: 0.85rem;
+            margin-bottom: 0;
+            line-height: 1.4;
+            opacity: 0.8;
+        }
+
+        .cards-grid.list-view .card .meta {
+            margin-top: 0;
+            margin-left: 20px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 0.8rem;
+            border-top: none;
+            padding-top: 0;
+        }
+
+        .cards-grid.list-view .card .btn {
+            margin-top: 0;
+            margin-left: 20px;
+            padding: 8px 16px;
+            font-size: 0.85rem;
+        }
+
+        .cards-grid.list-view .card.featured {
+            background: linear-gradient(90deg, var(--mule-dark), var(--mule-blue));
+        }
+
+        .cards-grid.list-view .card:hover {
+            transform: translateX(4px);
+        }
+
+        /* Advanced Filters (Hidden by default) */
+        .advanced-filters {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            display: none;
+        }
+
+        .advanced-filters.show {
+            display: block;
+        }
+
+        .filters-row {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .filter-label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--mule-dark);
+            margin-bottom: 5px;
+        }
+
+        .filter-select {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: white;
+            font-size: 0.9rem;
+            color: var(--text-main);
+            cursor: pointer;
+        }
+
+        .filter-toggle {
+            background: none;
+            border: none;
+            color: var(--mule-blue);
+            font-size: 0.9rem;
+            cursor: pointer;
+            margin-bottom: 15px;
+        }
+
+        /* Stats & Analytics */
+        .stats-bar {
+            background: linear-gradient(135deg, var(--mule-blue), var(--mule-dark));
+            color: white;
+            padding: 15px 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .stats-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .stat-number {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        /* No Results */
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin: 20px 0;
+        }
+
+        .no-results h3 {
+            font-size: 1.5rem;
+            color: var(--mule-dark);
+            margin-bottom: 10px;
+        }
+
+        .no-results p {
+            color: #64748b;
+        }
 
         /* Responsive */
         @media (max-width: 900px) {
-            .container { grid-template-columns: repeat(2, 1fr); }
             h1 { font-size: 2.5rem; }
-            .search-container { grid-column: span 2; }
+            .cards-grid.grid-view { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+            .cards-grid.list-view .card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .cards-grid.list-view .card-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .cards-grid.list-view .card-main {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+            .cards-grid.list-view .card .meta {
+                margin-left: 0;
+                text-align: left;
+                min-width: auto;
+                margin-top: 12px;
+            }
+            .stats-container { gap: 20px; }
+            .filters-row { flex-direction: column; }
+            .quick-categories { justify-content: flex-start; }
         }
 
         @media (max-width: 600px) {
-            .container { display: flex; flex-direction: column; }
-            .card { grid-column: span 1 !important; grid-row: span 1 !important; height: auto; min-height: 250px; }
+            .search-section { padding: 0 15px; }
+            .content-sections { padding: 0 15px; }
+            .cards-grid.grid-view, .cards-grid.grid-view.featured { grid-template-columns: 1fr; }
+            .stats-container { flex-direction: column; gap: 15px; }
         }
     </style>
 </head>
@@ -155,63 +597,155 @@
         <div style="font-weight: 600; font-size: 0.9rem;">Docs • Tutorials • POCs</div>
     </nav>
 
+    <!-- Analytics Stats Bar -->
+    <div class="stats-bar">
+        <div class="stats-container">
+            <div class="stat-item">
+                <span class="stat-number" id="visitorCount">2,847</span>
+                <span>Active Learners</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="completionCount">1,203</span>
+                <span>Labs Completed</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">15+</span>
+                <span>Expert Tutorials</span>
+            </div>
+        </div>
+    </div>
+
     <header>
         <h1>The Integration <span>Blueprint.</span></h1>
-        <p>Master MuleSoft Accelerators and Agentic AI workflows with hands-on, step-by-step laboratories.</p>
+        <p>Master MuleSoft with hands-on workshops, expert tutorials, and best practices from the community.</p>
     </header>
 
-    <main class="container">
-        
+    <!-- Search Section -->
+    <section class="search-section">
         <div class="search-container">
-            <span>🔍</span>
-            <input type="text" placeholder="Search for a lab (e.g. Retail, SAP, AI Agents)...">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchInput" class="search-input" placeholder="Search workshops, tutorials, or topics...">
+        </div>
+        
+        <div class="quick-categories">
+            <div class="category-tag" data-category="all">All Content</div>
+            <div class="category-tag" data-category="accelerator">Accelerators</div>
+            <div class="category-tag" data-category="workshop">Workshops</div>
+            <div class="category-tag" data-category="ai">AI & Agents</div>
+            <div class="category-tag" data-category="architecture">Architecture</div>
+            <div class="category-tag" data-category="poc">Quick POCs</div>
         </div>
 
-        <div class="card large" onclick="window.location.href='#lab1'">
-            <div>
-                <span class="tag">New Accelerator</span>
-                <h2>Agentforce + Retail Accelerator 2.0</h2>
-                <p>Learn how to connect Salesforce AI Agents to legacy SAP inventory via MuleSoft in real-time.</p>
-                <a href="#" class="btn">Start Laboratory</a>
+        <button class="filter-toggle" onclick="toggleAdvancedFilters()">🔧 Advanced Filters</button>
+        
+        <div class="advanced-filters" id="advancedFilters">
+            <div class="filters-row">
+                <div class="filter-group">
+                    <label class="filter-label">Difficulty Level</label>
+                    <select id="difficultyFilter" class="filter-select">
+                        <option value="all">All Levels</option>
+                        <option value="beginner">Beginner</option>
+                        <option value="intermediate">Intermediate</option>
+                        <option value="advanced">Advanced</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">Time Investment</label>
+                    <select id="durationFilter" class="filter-select">
+                        <option value="all">Any Duration</option>
+                        <option value="short">Quick (≤ 20 min)</option>
+                        <option value="medium">Standard (21-45 min)</option>
+                        <option value="long">Deep Dive (> 45 min)</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">Content Type</label>
+                    <select id="typeFilter" class="filter-select">
+                        <option value="all">All Types</option>
+                        <option value="hands-on">Hands-on Labs</option>
+                        <option value="tutorial">Step-by-step Tutorials</option>
+                        <option value="reference">Best Practices</option>
+                    </select>
+                </div>
             </div>
-            <div class="meta">⏱ 45 Mins • 🟦 Advanced</div>
         </div>
+    </section>
 
-        <div class="card tall">
-            <div>
-                <span class="tag">Architecture</span>
-                <h2>Zero-Trust API Design</h2>
-                <p>Securing your MuleSoft ecosystem with modern OIDC and policy injection.</p>
+    <!-- Main Content Sections -->
+    <main class="content-sections">
+        
+        <!-- Featured Content -->
+        <section class="section">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">🚀 Featured Workshop</h2>
+                    <p class="section-subtitle">Master the latest MuleSoft innovations with our flagship lab</p>
+                </div>
             </div>
-            <div class="meta">⏱ 30 Mins</div>
-        </div>
+            <div class="cards-grid featured" id="featuredContent">
+                <!-- Featured content will be populated here -->
+            </div>
+        </section>
 
-        <div class="card">
-            <div>
-                <span class="tag">AI</span>
-                <h2>DataWeave for LLMs</h2>
-                <p>Prepping JSON payloads for context window optimization.</p>
+        <!-- Workshops & Tutorials -->
+        <section class="section">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">🛠️ Workshops & Tutorials</h2>
+                    <p class="section-subtitle">Hands-on learning experiences with real-world scenarios</p>
+                </div>
+                <div style="display: flex; align-items: center; gap: 20px;">
+                    <div class="view-toggle">
+                        <span class="view-toggle-label">View:</span>
+                        <button class="view-button active" data-view="grid" onclick="switchView('workshops', 'grid')">🗺️ Cards</button>
+                        <button class="view-button" data-view="list" onclick="switchView('workshops', 'list')">📋 List</button>
+                    </div>
+                    <a href="#" class="view-all">View All →</a>
+                </div>
             </div>
-            <div class="meta">⏱ 15 Mins</div>
-        </div>
+            <div class="cards-grid grid-view" id="workshopsContent">
+                <!-- Workshop content will be populated here -->
+            </div>
+        </section>
 
-        <div class="card wide">
-            <div>
-                <span class="tag">Workshop</span>
-                <h2>Anypoint Code Builder (ACB) Masterclass</h2>
-                <p>Stop using Studio. Start using the cloud-native IDE for faster development cycles and built-in CI/CD.</p>
+        <!-- Quick POCs & Tips -->
+        <section class="section">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">⚡ Quick POCs & Tips</h2>
+                    <p class="section-subtitle">Fast implementations and expert tips to accelerate your projects</p>
+                </div>
+                <div style="display: flex; align-items: center; gap: 20px;">
+                    <div class="view-toggle">
+                        <span class="view-toggle-label">View:</span>
+                        <button class="view-button active" data-view="grid" onclick="switchView('quick', 'grid')">🗺️ Cards</button>
+                        <button class="view-button" data-view="list" onclick="switchView('quick', 'list')">📋 List</button>
+                    </div>
+                    <a href="#" class="view-all">View All →</a>
+                </div>
             </div>
-            <div class="meta">⏱ 60 Mins • Beginner</div>
-        </div>
+            <div class="cards-grid grid-view" id="quickContent">
+                <!-- Quick content will be populated here -->
+            </div>
+        </section>
 
-        <div class="card">
-            <div>
-                <span class="tag">POC</span>
-                <h2>MuleSoft + Slack AI</h2>
-                <p>Triggering flows directly from Slack conversations.</p>
+        <!-- Search Results (Hidden by default) -->
+        <section class="section" id="searchResults" style="display: none;">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">🔍 Search Results</h2>
+                    <p class="section-subtitle" id="searchResultsCount">Found 0 results</p>
+                </div>
+                <div class="view-toggle">
+                    <span class="view-toggle-label">View:</span>
+                    <button class="view-button active" data-view="grid" onclick="switchView('search', 'grid')">🗺️ Cards</button>
+                    <button class="view-button" data-view="list" onclick="switchView('search', 'list')">📋 List</button>
+                </div>
             </div>
-            <div class="meta">⏱ 20 Mins</div>
-        </div>
+            <div class="cards-grid grid-view" id="searchContent">
+                <!-- Search results will be populated here -->
+            </div>
+        </section>
 
     </main>
 
@@ -219,5 +753,75 @@
         &copy; 2026 Mule-Labs. Built for the MuleSoft Developer Community.
     </footer>
 
+    <script src="./assets/js/main.js"></script>
+    <script src="./assets/js/analytics.js"></script>
+    
+    <script>
+        function toggleAdvancedFilters() {
+            const filters = document.getElementById('advancedFilters');
+            filters.classList.toggle('show');
+        }
+
+        function switchView(section, viewType) {
+            const container = document.getElementById(section + 'Content');
+            const buttons = container?.parentElement.querySelectorAll('.view-button');
+            
+            if (container && buttons) {
+                // Update button states
+                buttons.forEach(btn => {
+                    btn.classList.remove('active');
+                    if (btn.dataset.view === viewType) {
+                        btn.classList.add('active');
+                    }
+                });
+                
+                // Update container classes
+                container.classList.remove('grid-view', 'list-view');
+                container.classList.add(viewType + '-view');
+                
+                // Store user preference
+                localStorage.setItem(`view-preference-${section}`, viewType);
+                
+                // Track analytics
+                if (window.muleAnalytics) {
+                    window.muleAnalytics.trackEvent('view_toggle', {
+                        section: section,
+                        view_type: viewType
+                    });
+                }
+            }
+        }
+
+        // Load saved view preferences
+        function loadViewPreferences() {
+            ['workshops', 'quick', 'search'].forEach(section => {
+                const savedView = localStorage.getItem(`view-preference-${section}`);
+                if (savedView && ['grid', 'list'].includes(savedView)) {
+                    switchView(section, savedView);
+                }
+            });
+        }
+
+        // Quick category selection
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.category-tag').forEach(tag => {
+                tag.addEventListener('click', () => {
+                    document.querySelectorAll('.category-tag').forEach(t => t.classList.remove('active'));
+                    tag.classList.add('active');
+                    const category = tag.dataset.category;
+                    if (window.muleLabsApp) {
+                        window.muleLabsApp.filters.category = category;
+                        window.muleLabsApp.applyFilters();
+                    }
+                });
+            });
+
+            // Set 'All Content' as active by default
+            document.querySelector('.category-tag[data-category="all"]').classList.add('active');
+            
+            // Load saved view preferences
+            setTimeout(loadViewPreferences, 100);
+        });
+    </script>
 </body>
 </html>
